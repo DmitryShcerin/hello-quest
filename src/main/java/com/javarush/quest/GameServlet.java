@@ -54,6 +54,12 @@ public class GameServlet extends HttpServlet {
             step = GameStep.START;
         }
 
+        if (answer == null || answer.isBlank()) {
+            session.setAttribute("step", step);
+            resp.sendRedirect(req.getContextPath() + "/game");
+            return;
+        }
+
         switch (step) {
 
             case START:
@@ -85,3 +91,4 @@ public class GameServlet extends HttpServlet {
         resp.sendRedirect(req.getContextPath() + "/game");
     }
 }
+
